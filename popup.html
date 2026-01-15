@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    body {
+        min-width: 250px;
+    }
+
+    #config-form > div{
+        display: flex;
+        flex-direction: column;
+        padding: 0.25rem;
+        gap: 0.5rem;
+    }
+
+    #config-form.captured {
+        border-color: #4CAF50;
+        background-color: #e8f5e9;
+    }
+
+    #selector-trigger-key {
+        padding: 0.5rem;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    #selector-trigger-key.captured {
+        border-color: #4CAF50;
+        background-color: #e8f5e9;
+    }
+
+    .color-input{
+        width: 100%;
+    }
+
+    .status-message {
+        font-size: 0.85rem;
+        color: #4CAF50;
+        margin-top: 0.25rem;
+        display: none;
+    }
+
+    .status-message.show {
+        display: block;
+    }
+
+    .save-button {
+        background-color: #4CAF50;
+        width: 80%;
+        font-weight: bold;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+        margin-top: 0.5rem;
+    }
+
+    .color-input-container{
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        position: relative;
+    }
+
+    .color-floating-placeholder{
+        font-family: monospace;
+        font-size: 0.9rem;
+        color: #fff;
+        position: absolute;
+        left: 40%;
+    }
+
+</style>
+
+<body>
+    <h3>Selector Options</h3>
+    <form id="config-form">
+        <div>
+            <label for="bgColor">Rectangle Background Color</label>
+            <div class="color-input-container">
+                <input id="bg-color" class="color-input" type="color" name="bgColor" value="#1976d2"></input>
+                <span id="bg-color-value" class="color-floating-placeholder">#1976d2</span>
+            </div>
+        </div>
+        <div>
+            <label for="borderColor">Rectangle Border Color</label>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <input id="border-color" class="color-input" type="color" name="borderColor" value="#000000"></input>
+                <span id="border-color-value" class="color-floating-placeholder">#000000</span>
+            </div>
+        </div>
+        <div>
+            <label>Change Trigger Key</label>
+            <input id="selector-trigger-key" name="selectorTriggerKey" type="text" placeholder="Press a key" readonly></input>
+            <span class="status-message" id="key-status">✓ Key captured!</span>
+        </div>
+        <button class="save-button" type="submit">Save current configuration</button>
+    </form>
+
+    <span class="status-message" id="form-status">✓ Current configuration saved!</span>
+    <script src="utils/helpers.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

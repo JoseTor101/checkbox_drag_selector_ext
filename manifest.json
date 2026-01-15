@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Checkbox Drag Selector",
+  "version": "1.0",
+  "description": "Drag a rectangle to toggle checkboxes inside it",
+  "permissions": ["scripting", "storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["core/content.js"],
+      "css": ["core/style.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "images/icon_default.png"
+  }
+}

@@ -1,0 +1,12 @@
+#drag-select-box {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+}
+
+body.selecting {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
